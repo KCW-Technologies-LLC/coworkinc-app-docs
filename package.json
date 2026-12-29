@@ -17,6 +17,7 @@
 		"sdk": "^1.4.0",
 		"isolated": true,
 		"capabilities": [],
+		"repository": "KCW-Technologies-LLC/coworkinc-app-docs",
 		"app": { "href": "/docs", "menu": true, "order": 45 }
 	},
 	"dependencies": { "@mailflare/plugin-sdk": "*" },
