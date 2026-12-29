@@ -1,0 +1,4 @@
+node_modules/
+.guard/
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,25 @@
+{
+	"name": "@mailflare/plugin-app-docs",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./pages": "./src/pages.tsx"
+	},
+	"mailflare": {
+		"id": "app-docs",
+		"name": "Docs",
+		"description": "Markdown documents stored as files in Drive.",
+		"kind": "app",
+		"uses": { "app-drive": "^1.1.0" },
+		"mailflare": ">=0.7.0",
+		"sdk": "^1.4.0",
+		"isolated": true,
+		"capabilities": [],
+		"app": { "href": "/docs", "menu": true, "order": 45 }
+	},
+	"dependencies": { "@mailflare/plugin-sdk": "*" },
+	"peerDependencies": { "react": "*" },
+	"license": "AGPL-3.0-only"
+}
