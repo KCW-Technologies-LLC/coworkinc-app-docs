@@ -9,7 +9,7 @@ const { plugin, utils } = await bundle("app-docs", `
 
 test("is declared", () => {
 	assert.equal(plugin.id, "app-docs");
-	assert.equal(plugin.version, "0.2.0");
+	assert.equal(plugin.version, "0.2.1");
 	assert.equal(plugin.name, "Docs");
 	assert.deepEqual(plugin.capabilities, []);
 });

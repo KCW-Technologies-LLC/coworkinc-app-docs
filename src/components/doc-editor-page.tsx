@@ -243,7 +243,7 @@ export function DocEditorPage({ id }: { id: string }) {
 
 	if (load.state === "loading") {
 		return (
-			<div className="@container/page px-6 py-10 lg:px-12">
+			<div className="@container/page h-full overflow-y-auto px-6 py-10 lg:px-12">
 				<div className="w-full max-w-3xl">
 					<PageHeader title={t("title")} className="my-0" actions={backButton} />
 					<div className="flex items-center gap-2 text-sm text-fg-muted"><Spinner />{t("loading")}</div>
@@ -254,7 +254,7 @@ export function DocEditorPage({ id }: { id: string }) {
 
 	if (load.state === "failed") {
 		return (
-			<div className="@container/page px-6 py-10 lg:px-12">
+			<div className="@container/page h-full overflow-y-auto px-6 py-10 lg:px-12">
 				<div className="w-full max-w-3xl space-y-4">
 					<PageHeader title={t("title")} className="my-0" actions={backButton} />
 					<Alert tone="danger" role="alert">
@@ -268,7 +268,7 @@ export function DocEditorPage({ id }: { id: string }) {
 
 	if (load.state === "blocked") {
 		return (
-			<div className="@container/page px-6 py-10 lg:px-12">
+			<div className="@container/page h-full overflow-y-auto px-6 py-10 lg:px-12">
 				<div className="w-full max-w-3xl space-y-4">
 					<PageHeader title={t("title")} className="my-0" actions={backButton} />
 					<Alert tone="warning" role="alert">
@@ -296,7 +296,7 @@ export function DocEditorPage({ id }: { id: string }) {
 				: null;
 
 	return (
-		<div className="@container/page flex min-h-[calc(100vh-9rem)] flex-col px-6 py-6 lg:px-12">
+		<div className="@container/page flex h-full flex-col px-6 py-6 lg:px-12">
 			<div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-3">
 				<PageHeader
 					title={item.name}
@@ -361,10 +361,10 @@ export function DocEditorPage({ id }: { id: string }) {
 						}}
 						aria-label={item.name}
 						spellCheck={false}
-						className="min-h-[55vh] flex-1 resize-none border-neutral-200 bg-white font-mono text-sm leading-6"
+						className="min-h-0 flex-1 resize-none border-neutral-200 bg-white font-mono text-sm leading-6"
 					/>
 				) : (
-					<div className="min-h-[55vh] flex-1 overflow-y-auto rounded-lg border border-neutral-200 bg-white px-6 py-4">
+					<div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-neutral-200 bg-white px-6 py-4">
 						<div className={PREVIEW_CLASSES} dangerouslySetInnerHTML={{ __html: renderMarkdown(content) }} />
 					</div>
 				)}

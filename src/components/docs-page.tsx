@@ -137,7 +137,7 @@ export function DocsPage() {
 
 	if (driveOff) {
 		return (
-			<div className="@container/page px-6 py-10 lg:px-12">
+			<div className="@container/page h-full overflow-y-auto px-6 py-10 lg:px-12">
 				<div className="w-full max-w-3xl">
 					<PageHeader title={t("title")} className="my-0" />
 					<Alert tone="warning" role="alert">{t("driveNeeded")}</Alert>
@@ -147,7 +147,7 @@ export function DocsPage() {
 	}
 
 	return (
-		<div className="@container/page px-6 py-10 lg:px-12">
+		<div className="@container/page h-full overflow-y-auto px-6 py-10 lg:px-12">
 			<div className="w-full max-w-3xl space-y-6">
 				<PageHeader
 					title={t("title")}
