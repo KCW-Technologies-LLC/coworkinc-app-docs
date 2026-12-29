@@ -29,6 +29,16 @@
 		"failed": "Could not load. {error}",
 		"retry": "Try again",
 		"openDoc": "Open {name}",
-		"docMeta": "{size} · {date}"
+		"docMeta": "{size} · {date}",
+		"write": "Write",
+		"preview": "Preview",
+		"wordCount": "{count} words",
+		"charCount": "{count} characters",
+		"saveHint": "{keys} to save",
+		"savedToast": "Doc saved",
+		"saveFailed": "Could not save. {error}",
+		"savedAgo": "Saved {time}",
+		"renamedToast": "Renamed to {name}",
+		"trashedToast": "Moved to trash"
 	}
 }

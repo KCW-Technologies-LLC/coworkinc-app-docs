@@ -1,6 +1,6 @@
 {
 	"name": "@mailflare/plugin-app-docs",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"private": true,
 	"type": "module",
 	"exports": {
@@ -20,7 +20,7 @@
 		"repository": "KCW-Technologies-LLC/coworkinc-app-docs",
 		"app": { "href": "/docs", "menu": true, "order": 45 }
 	},
-	"dependencies": { "@mailflare/plugin-sdk": "*" },
+	"dependencies": { "@mailflare/plugin-sdk": "*", "marked": "^18.4.5" },
 	"peerDependencies": { "react": "*" },
 	"license": "AGPL-3.0-only"
 }

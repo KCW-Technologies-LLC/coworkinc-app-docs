@@ -2,21 +2,23 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import { translate, useLanguage } from "@mailflare/plugin-sdk/ui";
 import { FileText, Pencil, Plus, Search, Trash2 } from "@mailflare/plugin-sdk/host/components/icons";
+import { AppToaster } from "@mailflare/plugin-sdk/host/components/app-toaster";
 import { Button } from "@mailflare/plugin-sdk/host/components/ui/button";
 import { confirmDestructive } from "@mailflare/plugin-sdk/host/components/ui/confirm-dialog";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@mailflare/plugin-sdk/host/components/ui/dialog";
 import { Input } from "@mailflare/plugin-sdk/host/components/ui/input";
 import { List, ListRow } from "@mailflare/plugin-sdk/host/components/ui/list";
+import { Tooltip } from "@mailflare/plugin-sdk/host/components/ui/tooltip";
 import { Alert, EmptyState, PageHeader, Spinner } from "@mailflare/plugin-sdk/host/design-system";
 import strings from "../strings.json";
 import { DriveUnavailableError, createFolder, listItems, patchItem, uploadDoc } from "./drive-api";
 import type { DriveItem } from "./drive-api";
-import { ensureDocExtension, findDocsFolder, isEditableDoc, sanitizeDocName } from "../docs-utils";
+import { ensureDocExtension, findDocsFolder, formatRelativeTime, isEditableDoc, sanitizeDocName } from "../docs-utils";
 
 const SEARCH_DEBOUNCE_MS = 250;
-const dateFormat = new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" });
 const sizeFormat = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
 
 type Load =
@@ -109,6 +111,7 @@ export function DocsPage() {
 		try {
 			await patchItem(renaming.id, { name });
 			setRenaming(null);
+			toast.success(t("renamedToast", { name }));
 			await reload();
 		} catch (error) {
 			setLoad({ state: "failed", error: error instanceof Error ? error.message : String(error) });
@@ -123,6 +126,7 @@ export function DocsPage() {
 		setBusyId(item.id);
 		try {
 			await patchItem(item.id, { trashed: true });
+			toast.success(t("trashedToast"));
 			await reload();
 		} catch (error) {
 			setLoad({ state: "failed", error: error instanceof Error ? error.message : String(error) });
@@ -181,6 +185,14 @@ export function DocsPage() {
 					<EmptyState>
 						<p className="font-medium">{query ? t("noResults") : t("empty")}</p>
 						{!query && <p className="mt-1 text-sm">{t("emptyHint")}</p>}
+						{!query && (
+							<div className="mt-4">
+								<Button type="button" onClick={() => { setNewName(""); setCreating(true); }}>
+									<Plus className="h-4 w-4" />
+									{t("new")}
+								</Button>
+							</div>
+						)}
 					</EmptyState>
 				)}
 				{load.state === "ready" && docs.length > 0 && (
@@ -205,27 +217,31 @@ export function DocsPage() {
 								<FileText className="h-4 w-4 shrink-0 text-neutral-400" />
 								<div className="min-w-0 flex-1">
 									<p className="truncate text-sm font-medium text-fg">{item.name}</p>
-									<p className="truncate text-xs text-fg-muted">{t("docMeta", { size: sizeFormat.format(item.size), date: dateFormat.format(new Date(item.updatedAt)) })}</p>
+									<p className="truncate text-xs text-fg-muted">{t("docMeta", { size: sizeFormat.format(item.size), date: formatRelativeTime(item.updatedAt, Date.now(), locale) })}</p>
 								</div>
 								<div className="flex shrink-0 items-center gap-1" onClick={(event) => event.stopPropagation()}>
-									<Button
-										variant="ghost"
-										size="icon"
-										aria-label={t("rename")}
-										disabled={busyId === item.id}
-										onClick={() => { setRenameValue(item.name); setRenaming(item); }}
-									>
-										<Pencil className="h-4 w-4" />
-									</Button>
-									<Button
-										variant="ghost"
-										size="icon"
-										aria-label={t("trash")}
-										disabled={busyId === item.id}
-										onClick={() => void trashDoc(item)}
-									>
-										<Trash2 className="h-4 w-4" />
-									</Button>
+									<Tooltip label={t("rename")}>
+										<Button
+											variant="ghost"
+											size="icon"
+											aria-label={t("rename")}
+											disabled={busyId === item.id}
+											onClick={() => { setRenameValue(item.name); setRenaming(item); }}
+										>
+											<Pencil className="h-4 w-4" />
+										</Button>
+									</Tooltip>
+									<Tooltip label={t("trash")}>
+										<Button
+											variant="ghost"
+											size="icon"
+											aria-label={t("trash")}
+											disabled={busyId === item.id}
+											onClick={() => void trashDoc(item)}
+										>
+											<Trash2 className="h-4 w-4" />
+										</Button>
+									</Tooltip>
 								</div>
 							</ListRow>
 						))}
@@ -270,6 +286,7 @@ export function DocsPage() {
 					</div>
 				</DialogContent>
 			</Dialog>
+			<AppToaster />
 		</div>
 	);
 }

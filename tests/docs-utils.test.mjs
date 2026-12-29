@@ -9,7 +9,7 @@ const { plugin, utils } = await bundle("app-docs", `
 
 test("is declared", () => {
 	assert.equal(plugin.id, "app-docs");
-	assert.equal(plugin.version, "0.1.0");
+	assert.equal(plugin.version, "0.2.0");
 	assert.equal(plugin.name, "Docs");
 	assert.deepEqual(plugin.capabilities, []);
 });
@@ -67,4 +67,33 @@ test("binary detection looks at the first chunk only", () => {
 	const far = new Uint8Array(9000).fill(65);
 	far[8500] = 0;
 	assert.equal(utils.looksBinary(far), false);
+});
+
+test("html is escaped so the preview cannot run injected markup", () => {
+	assert.equal(utils.escapeHtml("<b>&</b>"), "&lt;b&gt;&amp;&lt;/b&gt;");
+	const html = utils.renderMarkdown("# hi\n\n<script>alert(1)</script>");
+	assert.ok(html.includes("<h1>hi</h1>"));
+	assert.ok(!html.includes("<script"));
+	assert.ok(html.includes("&lt;script&gt;"));
+});
+
+test("markdown renders headings, bold and links", () => {
+	const html = utils.renderMarkdown("**bold** and [x](https://example.com)");
+	assert.ok(html.includes("<strong>bold</strong>"));
+	assert.ok(html.includes("https://example.com"));
+});
+
+test("word count counts runs of non-whitespace", () => {
+	assert.equal(utils.countWords("hello world"), 2);
+	assert.equal(utils.countWords(""), 0);
+	assert.equal(utils.countWords("  a\nb	c  "), 3);
+});
+
+test("relative times read naturally in the given locale", () => {
+	const now = Date.parse("2026-12-29T12:00:00Z");
+	const twoHoursAgo = new Date(now - 2 * 3600 * 1000).toISOString();
+	const justNow = new Date(now - 5 * 1000).toISOString();
+	assert.equal(utils.formatRelativeTime(twoHoursAgo, now, "en"), "2 hours ago");
+	assert.equal(utils.formatRelativeTime(justNow, now, "en"), "now");
+	assert.equal(utils.formatRelativeTime("not a date", now, "en"), "");
 });

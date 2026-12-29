@@ -10,24 +10,27 @@ own, and it needs the Drive app to be on (with Drive off it shows a notice inste
 
 ## What it does
 
-- Lists the docs in the Drive "Docs" folder, with search across Drive.
-- Creates a doc (the folder is created on first use), opens it in a markdown textarea editor.
+- Lists the docs in the Drive "Docs" folder, with search across Drive; row times are relative ("2 hours ago").
+- Creates a doc (the folder is created on first use), opens it in a markdown editor.
+- Write/Preview toggle: the preview renders the markdown (HTML in the doc is escaped, so it shows as text).
+- Autosave: two seconds of quiet typing saves; Ctrl/Cmd+S saves at once. A dirty dot and a "Saved ..." time sit under the title, and leaving with unsaved changes is guarded.
+- Word and character count under the editor; toasts on rename and trash; empty state offers a "New doc" button.
 - Renames, moves to trash, links through to Drive.
-- Ctrl/Cmd+S saves.
 
 ## The one constraint to know
 
 Drive files are write-once: Drive has no in-place content write. A save therefore
 uploads the new version as a fresh file and moves the previous one to the Drive trash
 (Drive's trash retention removes it later). The Drive item id changes on every save, so
-a public link or a share on the old version does not follow the document.
+a public link or a share on the old version does not follow the document, and an editing
+session leaves one trashed version per autosave pause until Drive's retention purges them.
 
 ## Install
 
 1. Add the plugin to `mailflare.config.json`:
 
 	```json
-	"app-docs": "0.1.0"
+	"app-docs": "0.2.0"
 	```
 
 2. Rebuild and restart Mailflare (`npm run db:bundle && npm run dev`, or your deploy flow).
@@ -38,5 +41,5 @@ a public link or a share on the old version does not follow the document.
 node --test extensions/plugin-app-docs/tests/*.test.mjs
 ```
 
-The screens were not exercised in a running installation; only the build checks
-(resolver, tsc, lint) and the unit tests were run.
+The screens were exercised manually on a live installation (0.1.0 and the 0.2.0 UX pass);
+the build checks (resolver, tsc, lint) and the unit tests are run on every change.
